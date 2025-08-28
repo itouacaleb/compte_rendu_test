@@ -1,6 +1,8 @@
 // widgets/status_card.dart
 import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mondialgp/app_routes.dart';
 import 'package:provider/provider.dart';
 import '../controllers/transporteur_controller.dart';
 
@@ -24,18 +26,57 @@ class StatusCard extends StatelessWidget {
         statusColor = const Color(0xff2D62FF);
     }
 
-    return GestureDetector(
-      onTap: controller.showStatusDialog,
-      child: Container(
-        padding: const EdgeInsets.all(15),
-        decoration: _cardDecoration(),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text("Statut", style: _titleStyle()),
-            _buildStatusIndicator(status, statusColor),
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: _cardDecoration(),
+      child: Column(
+        children: [
+          // Ligne du statut
+          GestureDetector(
+            onTap: controller.showStatusDialog,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Statut", style: _titleStyle()),
+                _buildStatusIndicator(status, statusColor),
+              ],
+            ),
+          ),
+
+          // Option "Procéder à la remise" (visible seulement si statut = "Colis remis")
+          if (status == "Colis remis") ...[
+            GestureDetector(
+              onTap: () {
+                // Navigation vers la page de remise
+                Get.toNamed(AppRoutes.remiseColis);
+              },
+              child: Container(
+                padding: const EdgeInsets.only(top: 20),
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      "Procéder à la remise",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: const Color(0xff2248B9),
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(
+                      Icons.arrow_forward_ios,
+                      size: 16,
+                      color: Color(0xff2248B9),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

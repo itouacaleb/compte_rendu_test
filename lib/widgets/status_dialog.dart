@@ -29,9 +29,9 @@ class _StatusDialogState extends State<StatusDialog> {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.bottomCenter, // <-- change la position
+      alignment: Alignment.bottomCenter,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 60), // marge du bas
+        padding: const EdgeInsets.only(bottom: 60),
         child: Dialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

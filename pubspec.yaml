@@ -18,8 +18,6 @@ dependencies:
   # UI
   google_fonts: ^6.2.1
 
-  # (Optionnel pour des icônes supplémentaires)
-  flutter_svg: ^2.0.10+1
   pdf: ^3.10.4
   printing: ^5.11.1
   path_provider: ^2.0.15

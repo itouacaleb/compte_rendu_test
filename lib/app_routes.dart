@@ -1,11 +1,14 @@
+// app_routes.dart
 import 'package:get/get.dart';
-import 'package:mondialgp/views/transporteur_detail_page.dart'; // Mise à jour de l'import
-import 'views/welcome_view.dart';
-import 'views/home_view.dart';
-import 'views/detail_view.dart';
-import 'views/generate_code_view.dart';
-import 'views/handover_view.dart';
-import 'views/confirmation_view.dart';
+import 'package:mondialgp/views/remise_colis.dart';
+import 'package:mondialgp/views/remise_produit_suite.dart'; // Ajoutez cet import
+import 'package:mondialgp/views/transporteur_detail_page.dart';
+import 'package:mondialgp/views/welcome_view.dart';
+import 'package:mondialgp/views/home_view.dart';
+import 'package:mondialgp/views/detail_view.dart';
+import 'package:mondialgp/views/generate_code_view.dart';
+import 'package:mondialgp/views/handover_view.dart';
+import 'package:mondialgp/views/confirmation_view.dart';
 
 class AppRoutes {
   static const welcome = '/';
@@ -15,6 +18,8 @@ class AppRoutes {
   static const handover = '/handover';
   static const confirmation = '/confirmation';
   static const transporteurDetail = '/transporteur_detail';
+  static const remiseColis = '/remise_colis';
+  static const remiseProduitSuite = '/remise_produit_suite'; // Nouvelle route
 
   static final pages = [
     GetPage(name: welcome, page: () => const WelcomeView()),
@@ -23,8 +28,10 @@ class AppRoutes {
     GetPage(name: generateCode, page: () => GenerateCodeView()),
     GetPage(name: handover, page: () => const HandoverView()),
     GetPage(name: confirmation, page: () => const ConfirmationView()),
+    GetPage(name: transporteurDetail, page: () => TransporteurDetailPage()),
+    GetPage(name: remiseColis, page: () => RemiseColis()),
     GetPage(
-        name: transporteurDetail,
-        page: () => TransporteurDetailPage()), // Mise à jour ici
+        name: remiseProduitSuite,
+        page: () => RemiseProduitSuite()), // Nouvelle page
   ];
 }
