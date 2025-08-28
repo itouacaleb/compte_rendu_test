@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mondialgp/app_routes.dart';
 import 'package:mondialgp/widgets/bouton.dart';
 
 class RemiseProduitSuite extends StatelessWidget {
@@ -154,27 +155,9 @@ class RemiseProduitSuite extends StatelessWidget {
                 height: 270,
               ),
               // Bouton Suivant
-              builtButton(
-                context,
-                'Suivant',
-                () {
-                  if (codeController.text.isEmpty) {
-                    Get.snackbar(
-                      'Attention',
-                      'Veuillez scanner ou entrer le code',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                  } else {
-                    // Logique pour traiter le code et passer à l'écran suivant
-                    Get.snackbar(
-                      'Succès',
-                      'Code validé avec succès',
-                      snackPosition: SnackPosition.BOTTOM,
-                    );
-                    // Get.to(() => ProchainEcran()); // À remplacer par votre écran suivant
-                  }
-                },
-              ),
+              builtButton(context, 'Suivant', () {
+                Get.toNamed(AppRoutes.confirmation);
+              }),
             ],
           ),
         ),

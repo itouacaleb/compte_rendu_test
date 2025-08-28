@@ -1,5 +1,6 @@
 // app_routes.dart
 import 'package:get/get.dart';
+import 'package:mondialgp/views/doneView.dart';
 import 'package:mondialgp/views/remise_colis.dart';
 import 'package:mondialgp/views/remise_produit_suite.dart'; // Ajoutez cet import
 import 'package:mondialgp/views/transporteur_detail_page.dart';
@@ -20,18 +21,22 @@ class AppRoutes {
   static const transporteurDetail = '/transporteur_detail';
   static const remiseColis = '/remise_colis';
   static const remiseProduitSuite = '/remise_produit_suite'; // Nouvelle route
-
+  static const doneView = '/done';
   static final pages = [
     GetPage(name: welcome, page: () => const WelcomeView()),
     GetPage(name: home, page: () => HomeView()),
     GetPage(name: detail, page: () => const DetailView()),
     GetPage(name: generateCode, page: () => GenerateCodeView()),
     GetPage(name: handover, page: () => const HandoverView()),
-    GetPage(name: confirmation, page: () => const ConfirmationView()),
+    GetPage(name: confirmation, page: () => ConfirmationView()),
     GetPage(name: transporteurDetail, page: () => TransporteurDetailPage()),
     GetPage(name: remiseColis, page: () => RemiseColis()),
     GetPage(
         name: remiseProduitSuite,
         page: () => RemiseProduitSuite()), // Nouvelle page
+    GetPage(
+      name: doneView,
+      page: () => DoneView(),
+    )
   ];
 }

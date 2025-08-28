@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mondialgp/data/models/sender_model.dart';
 
-
 class SenderItem extends StatelessWidget {
   final Sender sender;
 
@@ -79,7 +78,7 @@ class SenderItem extends StatelessWidget {
       child: Column(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 50,
             children: [
               Text("poids", style: _detailLabelStyle()),
               Text("contenant du colis", style: _detailLabelStyle()),

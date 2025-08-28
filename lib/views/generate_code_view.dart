@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mondialgp/app_routes.dart';
 import 'package:mondialgp/widgets/bouton.dart';
 // import 'package:qr_flutter/qr_flutter.dart';
 // import 'package:share_plus/share_plus.dart';
@@ -158,6 +159,7 @@ class GenerateCodeView extends GetView<QrController> {
               'Partager le code',
               () async {
                 final message = "Voici ton code de livraison : X7QPW235";
+                Get.toNamed(AppRoutes.confirmation);
               },
               icon: Icons.share,
             ),

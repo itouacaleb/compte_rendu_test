@@ -173,21 +173,9 @@ class RemiseColis extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               // Dans RemiseColis, modifiez le bouton Suivant
-              builtButton(
-                context,
-                'Suivant',
-                () {
-                  // Vérifier si une photo a été sélectionnée
-                  if (photoController.selectedImagePath.value.isEmpty) {
-                    Get.snackbar(
-                        'Attention', 'Veuillez prendre une photo du colis',
-                        snackPosition: SnackPosition.BOTTOM);
-                  } else {
-                    // Naviguer vers la page suivante
-                    Get.toNamed(AppRoutes.remiseProduitSuite);
-                  }
-                },
-              ),
+              builtButton(context, 'Suivant', () {
+                Get.toNamed(AppRoutes.remiseProduitSuite);
+              }),
             ],
           ),
         ),
