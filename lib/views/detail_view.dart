@@ -73,7 +73,7 @@ class _DetailViewState extends State<DetailView> {
                   SizedBox(height: 15),
                   //Générez le code QR et le code PIN
                   GestureDetector(
-                    onDoubleTap: () => Get.toNamed(AppRoutes.generateCode),
+                    onTap: () => Get.toNamed(AppRoutes.generateCode),
                     child: Row(
                       spacing: 5,
                       children: [
@@ -123,54 +123,74 @@ class _DetailViewState extends State<DetailView> {
                       )),
                   SizedBox(height: 30),
                   Row(
-                    spacing: 10,
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start, // alignement vertical du Row
                     children: [
                       // Icône de l'avion
-                      Icon(Icons.flight_takeoff_outlined,
-                          size: 30, color: const Color.fromARGB(255, 0, 0, 0)),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top:
+                                4), // ajuste la position verticale si nécessaire
+                        child: Image.asset(
+                          'assets/images/ariplanFly.png',
+                          width: 30,
+                        ),
+                      ),
+
+                      SizedBox(width: 10), // espace entre l'icône et le texte
+
+                      // Texte et informations
                       Column(
-                        spacing: 5,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Départ",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff00103F),
-                              )),
+                          Text(
+                            "Départ",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff00103F),
+                            ),
+                          ),
+                          SizedBox(height: 5),
                           Row(
                             children: [
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                    4), // arrondi des coins
+                                borderRadius: BorderRadius.circular(4),
                                 child: Image.asset(
                                   'assets/images/dakar.png',
                                   width: 24,
                                   height: 16,
-                                  fit: BoxFit.cover, // ajuste l’image
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Text("Dakar, Sénégal",
-                                  style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16,
-                                    color: const Color(0xff00103F),
-                                  )),
+                              Text(
+                                "Dakar, Sénégal",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                  color: const Color(0xff00103F),
+                                ),
+                              ),
                             ],
                           ),
-                          Text('Aéroport International Blaise Diagne',
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff798096),
-                              )),
-                          Text("Mer. 18 Août 2025, 10:30 AM",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff798096),
-                              )),
+                          SizedBox(height: 2),
+                          Text(
+                            'Aéroport International Blaise Diagne',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff798096),
+                            ),
+                          ),
+                          Text(
+                            "Mer. 18 Août 2025, 10:30 AM",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff798096),
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -183,58 +203,78 @@ class _DetailViewState extends State<DetailView> {
                     ),
                   ),
                   Row(
-                    spacing: 10,
+                    crossAxisAlignment: CrossAxisAlignment
+                        .start, // aligne les enfants verticalement en haut
                     children: [
                       // Icône de l'avion
-                      Icon(Icons.flight_takeoff_outlined,
-                          size: 30, color: const Color.fromARGB(255, 0, 0, 0)),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            top:
+                                4), // ajuste la position verticale pour aligner avec "Arrivé"
+                        child: Image.asset(
+                          'assets/images/ariplanCrach.png',
+                          width: 30,
+                        ),
+                      ),
+
+                      SizedBox(width: 10), // espace entre l'icône et le texte
+
+                      // Texte et informations
                       Column(
-                        spacing: 5,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Arrivé",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff00103F),
-                              )),
+                          Text(
+                            "Arrivé",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff00103F),
+                            ),
+                          ),
+                          SizedBox(height: 5),
                           Row(
                             children: [
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                    4), // arrondi des coins
+                                borderRadius: BorderRadius.circular(4),
                                 child: Image.asset(
                                   'assets/images/france.png',
                                   width: 24,
                                   height: 16,
-                                  fit: BoxFit.cover, // ajuste l’image
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                               SizedBox(width: 8),
-                              Text("France, Paris",
-                                  style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16,
-                                    color: const Color(0xff00103F),
-                                  )),
+                              Text(
+                                "France, Paris",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                  color: const Color(0xff00103F),
+                                ),
+                              ),
                             ],
                           ),
-                          Text('Aéroport Paris-Charles-de-Gaulle (CDG)',
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff798096),
-                              )),
-                          Text("Jeu. 19 Août 2025, 17:15",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                color: const Color(0xff798096),
-                              )),
+                          SizedBox(height: 2),
+                          Text(
+                            'Aéroport Paris-Charles-de-Gaulle (CDG)',
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff798096),
+                            ),
+                          ),
+                          Text(
+                            "Jeu. 19 Août 2025, 17:15",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: const Color(0xff798096),
+                            ),
+                          ),
                         ],
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),

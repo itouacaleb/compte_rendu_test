@@ -2,7 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:mondialgp/data/models/request.dart';
 import 'package:mondialgp/data/models/sender_model.dart';
-import 'package:mondialgp/widgets/status_dialog.dart';
+import 'package:mondialgp/widgets/transporteurs%20detail/status_dialog.dart';
+
 class TransporteurController extends ChangeNotifier {
   final BuildContext context;
   String _currentStatus = "En préparation";
@@ -46,7 +47,7 @@ class TransporteurController extends ChangeNotifier {
         name: "Clara Bernard",
         weight: "3Kg",
         packageContent: "Vêtement et accessoires",
-        imagePath: 'assets/images/homme.png',
+        imagePath: 'assets/images/femme.png',
       ),
     ];
   }

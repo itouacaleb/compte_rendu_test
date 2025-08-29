@@ -1,14 +1,13 @@
 // app_routes.dart
 import 'package:get/get.dart';
 import 'package:mondialgp/views/doneView.dart';
+import 'package:mondialgp/views/home.dart';
 import 'package:mondialgp/views/remise_colis.dart';
-import 'package:mondialgp/views/remise_produit_suite.dart'; // Ajoutez cet import
+import 'package:mondialgp/views/remise_produit_suite.dart';
 import 'package:mondialgp/views/transporteur_detail_page.dart';
 import 'package:mondialgp/views/welcome_view.dart';
-import 'package:mondialgp/views/home_view.dart';
 import 'package:mondialgp/views/detail_view.dart';
 import 'package:mondialgp/views/generate_code_view.dart';
-import 'package:mondialgp/views/handover_view.dart';
 import 'package:mondialgp/views/confirmation_view.dart';
 
 class AppRoutes {
@@ -20,23 +19,45 @@ class AppRoutes {
   static const confirmation = '/confirmation';
   static const transporteurDetail = '/transporteur_detail';
   static const remiseColis = '/remise_colis';
-  static const remiseProduitSuite = '/remise_produit_suite'; // Nouvelle route
+  static const remiseProduitSuite = '/remise_produit_suite';
   static const doneView = '/done';
+
   static final pages = [
     GetPage(name: welcome, page: () => const WelcomeView()),
-    GetPage(name: home, page: () => HomeView()),
+    GetPage(name: home, page: () => const HomeView()),
     GetPage(name: detail, page: () => const DetailView()),
-    GetPage(name: generateCode, page: () => GenerateCodeView()),
-    GetPage(name: handover, page: () => const HandoverView()),
-    GetPage(name: confirmation, page: () => ConfirmationView()),
-    GetPage(name: transporteurDetail, page: () => TransporteurDetailPage()),
+
+    // GenerateCodeView avec gestion des arguments
+    GetPage(
+      name: generateCode,
+      page: () {
+        final args = Get.arguments as Map<String, dynamic>?;
+        return GenerateCodeView(
+          imagePath: args?['imagePath'] ?? '',
+          imageFile: args?['imageFile'],
+        );
+      },
+    ),
+
+    // ConfirmationView avec gestion des arguments
+    GetPage(
+      name: confirmation,
+      page: () {
+        final args = Get.arguments as Map<String, dynamic>?;
+        return ConfirmationView(
+          imageFile: args?['imageFile'],
+          pin: args?['pin'] ?? '',
+        );
+      },
+    ),
+
+    GetPage(
+      name: transporteurDetail,
+      page: () => const TransporteurDetailPage(),
+    ),
+
     GetPage(name: remiseColis, page: () => RemiseColis()),
-    GetPage(
-        name: remiseProduitSuite,
-        page: () => RemiseProduitSuite()), // Nouvelle page
-    GetPage(
-      name: doneView,
-      page: () => DoneView(),
-    )
+    GetPage(name: remiseProduitSuite, page: () => RemiseProduitSuite()),
+    GetPage(name: doneView, page: () => DoneView()),
   ];
 }

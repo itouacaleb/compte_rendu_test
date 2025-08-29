@@ -173,65 +173,80 @@ class _HomeViewState extends State<HomeView>
   }
 
   Widget _buildCard(String value, String title) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          width: MediaQuery.of(context).size.width * 0.7,
-          height: 122,
-          decoration: BoxDecoration(
-            color: const Color(0xffCFD9F9),
-            borderRadius: BorderRadius.circular(20),
-          ),
-        ),
-        Positioned(
-          right: -35,
-          bottom: -70,
-          child: Container(
-            width: 142,
-            height: 142,
-            decoration: const BoxDecoration(
-              color: Color(0xff00103F),
-              shape: BoxShape.circle,
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.7,
+      height: 122,
+      decoration: BoxDecoration(
+        color: const Color(0xffCFD9F9),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          // Partie texte
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 18.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Color(0xff00103F), // bleu foncé visible
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      color: Color(0xff00103F),
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        Positioned(
-          left: 16,
-          top: 18,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
+
+          // Partie image + cercle
+          Expanded(
+            flex: 2,
+            child: Stack(
+              clipBehavior:
+                  Clip.none, // permet de dépasser légèrement si nécessaire
+              children: [
+                Positioned(
+                  bottom: -80,
+                  right: 0,
+                  child: Container(
+                    width: 150, // réduire taille pour ne pas cacher le texte
+                    height: 150,
+                    decoration: const BoxDecoration(
+                      color: Color(0xff00103F),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                value,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
+                Positioned(
+                  top: 0,
+                  right: -30,
+                  child: Image.asset(
+                    'assets/images/valise.png',
+                    width: 180, // réduire largeur pour ne pas cacher le texte
+                    fit: BoxFit.contain,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        Positioned(
-          right: -25,
-          top: -18,
-          child: Image.asset(
-            'assets/images/valise.png',
-            width: 150,
-            fit: BoxFit.contain,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mondialgp/bindings/global_binding.dart';
 import 'app_routes.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Ici, tu peux initialiser des services globaux, par exemple :
-  // await initDatabase();
-  // await initSharedPreferences();
 
   runApp(const MondialGpApp());
 }
@@ -21,10 +18,10 @@ class MondialGpApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'MondialGP',
       debugShowCheckedModeBanner: false,
+      initialBinding: GlobalBinding(),
       theme: buildAppTheme(),
       initialRoute: AppRoutes.welcome,
-      getPages: AppRoutes.pages,
-      // Optionnel : Gestion globale des erreurs dans GetX
+      getPages: AppRoutes.pages, // <- Les bindings se gèrent ici
       unknownRoute: GetPage(
         name: '/notfound',
         page: () => Scaffold(
@@ -36,7 +33,7 @@ class MondialGpApp extends StatelessWidget {
           ),
         ),
       ),
-      defaultTransition: Transition.fade, // transition fluide entre pages
+      defaultTransition: Transition.fade,
     );
   }
 }

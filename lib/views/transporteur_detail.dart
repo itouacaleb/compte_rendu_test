@@ -1,12 +1,12 @@
 // views/transporteur_detail_view.dart
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:mondialgp/widgets/stats_card.dart';
+import 'package:mondialgp/widgets/transporteurs%20detail/stats_card.dart';
 import 'package:provider/provider.dart';
 import '../controllers/transporteur_controller.dart';
-import '../widgets/sender_item.dart';
-import '../widgets/status_card.dart';
-import '../widgets/request_item.dart';
+import '../widgets/transporteurs detail/sender_item.dart';
+import '../widgets/transporteurs detail/status_card.dart';
+import '../widgets/transporteurs detail/request_item.dart';
 
 class TransporteurDetailView extends StatefulWidget {
   const TransporteurDetailView({super.key});

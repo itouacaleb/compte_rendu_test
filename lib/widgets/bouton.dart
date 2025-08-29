@@ -1,7 +1,32 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+Widget builtButtonRemise(BuildContext context, String text, Function()? onPressed, {bool isEnabled = true}) {
+  return SizedBox(
+    width: double.infinity,
+    child: ElevatedButton(
+      onPressed: isEnabled ? onPressed : null,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: isEnabled ? const Color(0xff2248B9) : Colors.grey[300],
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        elevation: 0,
+      ),
+      child: Text(
+        text,
+        style: GoogleFonts.poppins(
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
+          color: isEnabled ? Colors.white : Colors.grey[600],
+        ),
+      ),
+    ),
+  );
+}
 Widget builtButton(
   BuildContext context,
   String text,
@@ -34,6 +59,7 @@ Widget builtButton(
     ),
   );
 }
+
 
 Widget Statut_dialogue_built_Button(
   BuildContext context,

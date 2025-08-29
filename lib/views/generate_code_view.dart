@@ -1,173 +1,165 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:mondialgp/app_routes.dart';
 import 'package:mondialgp/widgets/bouton.dart';
-// import 'package:qr_flutter/qr_flutter.dart';
-// import 'package:share_plus/share_plus.dart';
+import 'package:share_plus/share_plus.dart';
 import '../controllers/qr_controller.dart';
+import 'confirmation_view.dart';
 
-class GenerateCodeView extends GetView<QrController> {
-  const GenerateCodeView({super.key});
+class GenerateCodeView extends StatelessWidget {
+  final String imagePath;
+  final File imageFile;
+  final QrController controller = Get.find<QrController>();
+
+  GenerateCodeView({super.key, required this.imagePath, required this.imageFile});
+
+  void _showShareDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Partager le code',
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600, 
+                        fontSize: 18,
+                        color: const Color(0xff00103F))),
+                const SizedBox(height: 20),
+                Image.asset('assets/images/codeQr.png',
+                    width: 200, height: 200),
+                const SizedBox(height: 15),
+                Obx(() => Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                          color: const Color(0xffECF1FA),
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(controller.pin.value,
+                              style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w600, 
+                                  fontSize: 18,
+                                  color: const Color(0xff2248B9))),
+                          IconButton(
+                            icon: const Icon(Icons.copy, color: Color(0xff2248B9)),
+                            onPressed: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: controller.pin.value));
+                              Get.snackbar('Succès', 'Code PIN copié !',
+                                  snackPosition: SnackPosition.BOTTOM,
+                                  backgroundColor: Colors.green.withOpacity(0.8),
+                                  colorText: Colors.white);
+                            },
+                          ),
+                        ],
+                      ),
+                    )),
+                const SizedBox(height: 20),
+                builtButton(context, 'Partager maintenant', () async {
+                  final message =
+                      'Voici votre code de livraison MondialGP: ${controller.pin.value}';
+                  await Share.share(message, subject: 'Code de Livraison MondialGP');
+                  Get.back();
+                  Get.to(() => ConfirmationView(
+                      imageFile: imageFile, 
+                      pin: controller.pin.value));
+                }),
+                const SizedBox(height: 10),
+                TextButton(
+                  onPressed: () => Get.back(),
+                  child: Text('Fermer',
+                      style: GoogleFonts.poppins(
+                          color: Colors.grey,
+                          fontWeight: FontWeight.w500)),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    Get.put(QrController());
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: Text(
-          'Code généré',
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
-            color: const Color(0xff00103F),
-          ),
-        ),
+            icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
+            onPressed: () => Get.back()),
+        title: Text('Code généré',
+            style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+                color: const Color(0xff00103F))),
+        backgroundColor: Colors.white,
+        elevation: 0,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(
-              padding: EdgeInsets.all(30),
-              width: double.infinity, // prend toute la largeur
-              decoration: BoxDecoration(
-                color: Colors.white, // fond blanc
-                border: Border.all(
-                  color: const Color(0xffCFD9E8), // bordure bleue
-                  width: 1,
-                ),
-                borderRadius:
-                    BorderRadius.circular(12), // coins arrondis (optionnel)
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text("Code QR",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        color: const Color(0xff00103F),
-                      )),
-                  Icon(Icons.qr_code_2_rounded, size: 240, color: Colors.black),
-                ],
-              ),
-            ),
-
-            SizedBox(
-              height: 15,
-            ),
-            //-----------------------------------------------------------------
-            //
-            Container(
-                padding: EdgeInsets.all(30),
-                width: double.infinity, // prend toute la largeur
-                decoration: BoxDecoration(
-                  color: Colors.white, // fond blanc
-                  border: Border.all(
-                    color: const Color(0xffCFD9E8), // bordure bleue
-                    width: 1,
-                  ),
-                  borderRadius:
-                      BorderRadius.circular(12), // coins arrondis (optionnel)
-                ),
-                child: Column(
-                  spacing: 10,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Code PIN",
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: const Color(0xff00103F),
-                        )),
-                    Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12),
-                        height: 52,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: const Color(0xffECF1FA),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const Text("         "),
-                            Text('X7QPW235',
-                                style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                  color: const Color(0xff00103F),
-                                )),
-                            //paste icon button here
-
-                            IconButton(
-                              icon: const Icon(Icons.copy_sharp,
-                                  color: Colors.black, size: 20),
-                              onPressed: () {
-                                // Action de copie
-                              },
-                            ),
-                          ],
-                        )),
-                  ],
-                )),
-            SizedBox(
-              height: 25,
-            ),
-            Center(
-              child: RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Photo du colis',
                   style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 15,
-                    color: const Color(
-                        0xff00103F), // couleur par défaut (bleu foncé)
-                    height: 1.5,
-                  ),
-                  children: const [
-                    TextSpan(text: " "), // espace au début comme ton texte
-                    TextSpan(
-                      text: "Partagez",
-                      style: TextStyle(color: Colors.red), // rouge
-                    ),
-                    TextSpan(text: " ce code "), // normal
-                    TextSpan(
-                      text: "uniquement avec\n le destinataire",
-                      style: TextStyle(color: Colors.red), // rouge
-                    ),
-                    TextSpan(
-                      text:
-                          " afin qu’il puisse\n récupérer son colis en toute sécurité.",
-                    ),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: const Color(0xff00103F))),
+              const SizedBox(height: 12),
+              Container(
+                height: 300,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.2),
+                      spreadRadius: 1,
+                      blurRadius: 5,
+                      offset: const Offset(0, 2),
+                    )
                   ],
                 ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.file(
+                    imageFile,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
-            ),
-
-            SizedBox(height: 22),
-            builtButton(
-              context,
-              'Partager le code',
-              () async {
-                final message = "Voici ton code de livraison : X7QPW235";
-                Get.toNamed(AppRoutes.confirmation);
-              },
-              icon: Icons.share,
-            ),
-          ]),
+              const SizedBox(height: 24),
+              Text('Un code a été généré pour cette livraison',
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                      color: const Color(0xff00103F))),
+              const SizedBox(height: 8),
+              Obx(() => Text('Code: ${controller.pin.value}',
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: const Color(0xff2248B9)))),
+              const SizedBox(height: 24),
+              builtButton(context, 'Partager le code', 
+                () => _showShareDialog(context)),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-//   await Share.share(message, subject: "Code de Livraison");}

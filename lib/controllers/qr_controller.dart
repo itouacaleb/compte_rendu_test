@@ -2,8 +2,8 @@ import 'dart:math';
 import 'package:get/get.dart';
 
 class QrController extends GetxController {
-  final pin = ''.obs; // 6 chiffres
-  final payload = ''.obs; // contenu QR
+  final pin = ''.obs;
+  final payload = ''.obs;
 
   @override
   void onInit() {
@@ -14,7 +14,10 @@ class QrController extends GetxController {
   void generate() {
     final rnd = Random();
     pin.value = List.generate(6, (_) => rnd.nextInt(10)).join();
-    payload.value =
-        'MONDIALGP:${DateTime.now().millisecondsSinceEpoch}:${pin.value}';
+    payload.value = 'MONDIALGP-DELIVERY:${pin.value}';
+  }
+
+  void reset() {
+    generate();
   }
 }

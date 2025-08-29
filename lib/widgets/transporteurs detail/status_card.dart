@@ -4,7 +4,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mondialgp/app_routes.dart';
 import 'package:provider/provider.dart';
-import '../controllers/transporteur_controller.dart';
+import '../../controllers/transporteur_controller.dart';
 
 class StatusCard extends StatelessWidget {
   const StatusCard({super.key});

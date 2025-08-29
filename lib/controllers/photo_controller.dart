@@ -1,22 +1,22 @@
-// controllers/photo_controller.dart
+import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
 class PhotoController extends GetxController {
-  final RxString selectedImagePath = ''.obs;
+  var selectedImagePath = ''.obs;
+  var selectedImageFile = Rx<File?>(null);
 
-  Future<void> getImage(ImageSource imageSource) async {
-    try {
-      final pickedFile = await ImagePicker().pickImage(source: imageSource);
-
-      if (pickedFile != null) {
-        selectedImagePath.value = pickedFile.path;
-      } else {
-        Get.snackbar('Annulé', 'Aucune image sélectionnée');
-      }
-    } catch (e) {
-      Get.snackbar('Erreur', 'Impossible de sélectionner une image: $e');
+  Future<void> getImage(ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) {
+      selectedImagePath.value = pickedFile.path;
+      selectedImageFile.value = File(pickedFile.path);
     }
+  }
+
+  void clearImage() {
+    selectedImagePath.value = '';
+    selectedImageFile.value = null;
   }
 }
