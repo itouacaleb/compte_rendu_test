@@ -1,4 +1,5 @@
 // app_routes.dart
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mondialgp/views/doneView.dart';
 import 'package:mondialgp/views/home.dart';
@@ -27,14 +28,19 @@ class AppRoutes {
     GetPage(name: home, page: () => const HomeView()),
     GetPage(name: detail, page: () => const DetailView()),
 
-    // GenerateCodeView avec gestion des arguments
+    // GenerateCodeView avec gestion des arguments optionnels
     GetPage(
       name: generateCode,
       page: () {
         final args = Get.arguments as Map<String, dynamic>?;
+
+        // Récupérer les arguments s'ils existent
+        final imagePath = args?['imagePath'] as String?;
+        final imageFile = args?['imageFile'];
+
         return GenerateCodeView(
-          imagePath: args?['imagePath'] ?? '',
-          imageFile: args?['imageFile'],
+          imagePath: imagePath,
+          imageFile: imageFile,
         );
       },
     ),
